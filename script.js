@@ -228,4 +228,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    /* ----------------------------------------------------------------------
+       6. Patient FAQ progressive disclosure
+       ---------------------------------------------------------------------- */
+    document.querySelectorAll('[data-faq-toggle]').forEach(function (button) {
+        const content = document.getElementById(button.getAttribute('aria-controls'));
+        if (!content) return;
+
+        button.addEventListener('click', function () {
+            const expanded = content.hidden;
+            content.hidden = !expanded;
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'Show fewer FAQs' : 'More FAQs';
+        });
+    });
+
 });
