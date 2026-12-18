@@ -232,14 +232,19 @@ document.addEventListener('DOMContentLoaded', function () {
        6. Patient FAQ progressive disclosure
        ---------------------------------------------------------------------- */
     document.querySelectorAll('[data-faq-toggle]').forEach(function (button) {
-        const content = document.getElementById(button.getAttribute('aria-controls'));
-        if (!content) return;
+        const contentBlocks = (button.getAttribute('aria-controls') || '')
+            .split(/\s+/)
+            .map(function (id) { return document.getElementById(id); })
+            .filter(Boolean);
+        if (!contentBlocks.length) return;
 
+        const showLabel = button.getAttribute('data-show-label') || 'More FAQs';
+        const hideLabel = button.getAttribute('data-hide-label') || 'Show fewer FAQs';
         button.addEventListener('click', function () {
-            const expanded = content.hidden;
-            content.hidden = !expanded;
+            const expanded = contentBlocks.some(function (content) { return content.hidden; });
+            contentBlocks.forEach(function (content) { content.hidden = !expanded; });
             button.setAttribute('aria-expanded', String(expanded));
-            button.textContent = expanded ? 'Show fewer FAQs' : 'More FAQs';
+            button.textContent = expanded ? hideLabel : showLabel;
         });
     });
 
