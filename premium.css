@@ -196,3 +196,17 @@ body { color: var(--text-slate); background: #fff; letter-spacing: .005em; }
     .page-header { padding-left: 16px; padding-right: 16px; }
     .page-header nav { column-gap: 12px; }
 }
+
+/* Keep the original hospital colors while placing the building photo first on phones. */
+@media (max-width: 768px) {
+    .hero-container { grid-template-columns: 1fr; gap: 28px; }
+    .hero-image-col { order: -1; justify-content: center; }
+    .hero-card { width: min(100%, 540px); }
+    .hero-img {
+        width: 100%;
+        height: clamp(220px, 68vw, 340px);
+        object-fit: cover;
+        object-position: center 62%;
+    }
+    .hero-content { text-align: left; }
+}
