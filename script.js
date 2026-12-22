@@ -13,10 +13,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const hamburgerIcon = hamburger ? hamburger.querySelector('i') : null;
 
     if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function () {
-            navMenu.classList.toggle('open');
+        function closeMobileMenu() {
+            navMenu.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open navigation menu');
             if (hamburgerIcon) {
-                if (navMenu.classList.contains('open')) {
+                hamburgerIcon.classList.remove('fa-xmark');
+                hamburgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        hamburger.addEventListener('click', function () {
+            const isOpen = navMenu.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+            hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+            if (hamburgerIcon) {
+                if (isOpen) {
                     hamburgerIcon.classList.remove('fa-bars');
                     hamburgerIcon.classList.add('fa-xmark');
                 } else {
@@ -28,14 +40,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         navLinks.forEach(function (link) {
             link.addEventListener('click', function () {
-                if (navMenu.classList.contains('open')) {
-                    navMenu.classList.remove('open');
-                    if (hamburgerIcon) {
-                        hamburgerIcon.classList.remove('fa-xmark');
-                        hamburgerIcon.classList.add('fa-bars');
-                    }
-                }
+                closeMobileMenu();
             });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+                closeMobileMenu();
+                hamburger.focus();
+            }
         });
     }
 
